@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne", sans-serif;
+  
+  --color-xolio-bg: var(--bg-color);
+  --color-xolio-accent: #befd5d;
+  --color-xolio-text: var(--text-color);
+  --color-xolio-muted: var(--muted-color);
+  --color-xolio-card: var(--card-color);
+  --color-xolio-border: var(--border-color);
+  --color-xolio-alt: var(--alt-color);
+
+  --animate-marquee: marquee 20s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+:root {
+  --bg-color: #f7f7f7;
+  --text-color: #0e0e0e;
+  --muted-color: #666666;
+  --card-color: #ffffff;
+  --border-color: rgba(0, 0, 0, 0.1);
+  --alt-color: #eeeeee;
+}
+
+.dark {
+  --bg-color: #000000;
+  --text-color: #ffffff;
+  --muted-color: #888888;
+  --card-color: #0d0d0d;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --alt-color: #0a0a0a;
+}
+
+@layer base {
+  body {
+    @apply transition-colors duration-500 bg-[var(--color-xolio-bg)] text-[var(--color-xolio-text)] font-sans antialiased selection:bg-[var(--color-xolio-accent)] selection:text-black;
+  }
+}
+
+@layer components {
+  .xolio-heading {
+    @apply font-display font-extrabold tracking-tight uppercase;
+  }
+  
+  .xolio-btn {
+    @apply relative overflow-hidden px-8 py-4 bg-[var(--color-xolio-accent)] text-black font-display font-bold uppercase text-xs tracking-widest rounded-full transition-all hover:scale-105 active:scale-95;
+  }
+  
+  .xolio-card {
+    @apply relative border border-[var(--color-xolio-border)] rounded-3xl p-8 bg-[var(--color-xolio-card)] transition-all hover:border-[var(--color-xolio-accent)]/50;
+  }
+
+  .marquee {
+    @apply overflow-hidden whitespace-nowrap flex;
+  }
+
+  .marquee-content {
+    @apply flex animate-marquee;
+  }
+}
+
+/* AI Advisor Markdown Styling */
+.ai-advisor-response h3 {
+  @apply font-display font-extrabold tracking-tight uppercase text-xl text-[var(--color-xolio-accent)] mt-8 mb-4 first:mt-0;
+}
+
+.ai-advisor-response p {
+  @apply mb-4 leading-relaxed;
+}
+
+.ai-advisor-response ul {
+  @apply list-none space-y-2 mb-6;
+}
+
+.ai-advisor-response li {
+  @apply pl-4 border-l-2 border-[var(--color-xolio-accent)]/30;
+}
+
+.ai-advisor-response strong {
+  @apply text-[var(--color-xolio-accent)] font-bold;
+}
+
+.ai-advisor-response hr {
+  @apply border-[var(--color-xolio-border)] my-8;
+}
+
