@@ -182,7 +182,7 @@ function Navbar({
         {/* Status Indicator */}
         <div className="hidden sm:flex items-center gap-2 px-3 py-1 bg-white/5 rounded-full border border-white/10">
           <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
-          <span className="text-[8px] font-bold uppercase tracking-widest text-white/40">Neural Link Active</span>
+          <span className="technical-label opacity-40">Neural Link Active</span>
         </div>
       </div>
 
@@ -306,30 +306,30 @@ function Navbar({
 
 function Hero() {
   return (
-    <section id="hero" className="relative min-h-screen flex flex-col justify-center px-6 pt-32 pb-20 overflow-hidden">
+    <section id="hero" className="relative min-h-screen flex flex-col justify-center px-6 pt-40 pb-20 overflow-hidden">
       <div className="max-w-7xl mx-auto w-full relative z-10">
         <motion.div
            initial={{ opacity: 0, y: 50 }}
            animate={{ opacity: 1, y: 0 }}
            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className="flex items-center gap-4 mb-8">
+          <div className="flex items-center gap-4 mb-10">
              <div className="h-[1px] w-12 bg-[var(--color-xolio-accent)]" />
-             <span className="text-[11px] font-bold uppercase tracking-[0.4em] text-[var(--color-xolio-accent)]">Evolve your performance</span>
+             <span className="technical-label text-[var(--color-xolio-accent)]">Evolve your performance</span>
           </div>
-          <h1 className="xolio-heading text-5xl md:text-7xl leading-[0.85] mb-12">
+          <h1 className="xolio-heading text-6xl md:text-8xl leading-[0.8] mb-16 max-w-4xl">
             NEXT-GEN <br />
             <span className="text-transparent bg-clip-text bg-[url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=1920')] bg-cover bg-center">AUTOMOTIVE</span> <br />
-            TECHNOLOGY.
+            EQUIPMENT.
           </h1>
           
-          <div className="flex flex-col md:flex-row items-start md:items-center gap-12 mt-16">
-            <button className="xolio-btn group pr-12">
+          <div className="flex flex-col md:flex-row items-start md:items-center gap-16 mt-20">
+            <button className="xolio-btn group pr-14">
                Begin Integration
-               <ArrowUpRight className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-7" />
+               <ArrowUpRight className="absolute right-6 top-1/2 -translate-y-1/2 w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-7" />
             </button>
-            <p className="text-[var(--color-xolio-text)]/50 text-lg max-w-sm leading-relaxed">
-              We specialize in engineering-grade hardware and intelligent synthesis that transforms high-performance vehicles into digital sanctuaries.
+            <p className="text-[var(--color-xolio-text)]/40 text-lg max-w-sm leading-relaxed font-light">
+              We engineer-grade hardware and intelligent synthesis that transforms high-performance vehicles into digital sanctuaries.
             </p>
           </div>
 
@@ -337,7 +337,7 @@ function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1 }}
-            className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-24 border-t border-white/10 pt-12"
+            className="grid grid-cols-2 md:grid-cols-4 gap-12 mt-32 border-t border-white/5 pt-16"
           >
             {[
               { label: 'Neural Latency', value: '0.12ms' },
@@ -346,8 +346,8 @@ function Hero() {
               { label: 'Global Sat-Link', value: 'Active' },
             ].map(stat => (
               <div key={stat.label}>
-                <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/20 mb-2">{stat.label}</div>
-                <div className="text-2xl font-display font-bold text-[var(--color-xolio-accent)]">{stat.value}</div>
+                <div className="technical-label mb-4">{stat.label}</div>
+                <div className="text-3xl font-mono font-medium text-[var(--color-xolio-accent)]">{stat.value}</div>
               </div>
             ))}
           </motion.div>
@@ -390,31 +390,31 @@ function ServiceGrid() {
   ];
 
   return (
-    <section id="projects" className="py-32 px-6">
+    <section id="projects" className="section-spacing">
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-32 gap-12">
            <div className="max-w-xl">
-              <div className="text-[11px] font-extrabold uppercase tracking-[.4em] text-[var(--color-xolio-accent)] mb-6">Engineering Precision</div>
-              <h2 className="xolio-heading text-3xl md:text-4xl leading-[0.9]">Hardware Synthesis <br /> & Modular Integration.</h2>
+              <div className="technical-label mb-8 text-[var(--color-xolio-accent)]">Engineering Precision</div>
+              <h2 className="xolio-heading text-4xl md:text-5xl leading-[0.9]">Hardware Synthesis <br /> & Modular Integration.</h2>
            </div>
-           <p className="text-[var(--color-xolio-text)]/40 max-w-xs text-sm">
+           <p className="text-[var(--color-xolio-text)]/40 max-w-xs text-sm leading-relaxed">
              Every component undergoes rigorous stress testing to meet professional automotive standards.
            </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {services.map((item, i) => (
             <motion.div 
                key={i}
                whileHover={{ y: -10 }}
-               className="xolio-card flex flex-col justify-between min-h-[300px]"
+               className="xolio-card flex flex-col justify-between min-h-[340px]"
             >
-              <div className="w-12 h-12 bg-[var(--color-xolio-text)]/5 rounded-2xl flex items-center justify-center text-[var(--color-xolio-accent)]">
-                 <item.icon className="w-6 h-6" />
+              <div className="w-14 h-14 bg-[var(--color-xolio-accent)]/5 rounded-2xl flex items-center justify-center text-[var(--color-xolio-accent)]">
+                 <item.icon className="w-7 h-7" />
               </div>
               <div>
-                 <h3 className="xolio-heading text-xl mb-4">{item.title}</h3>
-                 <p className="text-[var(--color-xolio-text)]/40 text-xs leading-relaxed">{item.desc}</p>
+                 <h3 className="xolio-heading text-xl mb-6">{item.title}</h3>
+                 <p className="text-[var(--color-xolio-text)]/40 text-[13px] leading-relaxed">{item.desc}</p>
               </div>
             </motion.div>
           ))}
@@ -449,31 +449,31 @@ function PortfolioSection({
     });
 
   return (
-    <section id="hardware" className="py-32 px-6 bg-[var(--color-xolio-alt)]">
+    <section id="hardware" className="section-spacing bg-[var(--color-xolio-alt)]">
        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center mb-16 gap-8">
-             <h2 className="xolio-heading text-3xl md:text-4xl">Hardware Lab</h2>
+          <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center mb-20 gap-12">
+             <h2 className="xolio-heading text-4xl md:text-5xl">Hardware Lab</h2>
              
-             <div className="flex flex-wrap items-center gap-4 w-full xl:w-auto">
+             <div className="flex flex-wrap items-center gap-6 w-full xl:w-auto">
                 {/* Search Bar */}
-                <div className="flex items-center gap-3 bg-[var(--color-xolio-card)] px-4 py-2 rounded-full border border-[var(--color-xolio-border)] focus-within:border-[var(--color-xolio-accent)] transition-all flex-1 min-w-[200px]">
-                   <Search className="w-4 h-4 opacity-40" />
+                <div className="flex items-center gap-4 bg-[var(--color-xolio-card)] px-6 py-3 rounded-2xl border border-[var(--color-xolio-border)] focus-within:border-[var(--color-xolio-accent)] transition-all flex-1 min-w-[280px]">
+                   <Search className="w-4 h-4 opacity-30" />
                    <input 
                     type="text" 
-                    placeholder="Search Lab..." 
+                    placeholder="Search Lab Systems..." 
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="bg-transparent text-[10px] uppercase font-bold tracking-widest focus:outline-none w-full"
+                    className="bg-transparent text-[11px] uppercase font-bold tracking-widest focus:outline-none w-full"
                    />
                 </div>
 
                 {/* Filter UI */}
-                <div className="flex items-center gap-2 bg-[var(--color-xolio-card)] p-2 rounded-full border border-[var(--color-xolio-border)]">
-                   <Filter className="w-4 h-4 ml-2 opacity-40" />
+                <div className="flex items-center gap-3 bg-[var(--color-xolio-card)] p-3 rounded-2xl border border-[var(--color-xolio-border)]">
+                   <Filter className="w-4 h-4 ml-2 opacity-30" />
                    <select 
                      value={filter}
                      onChange={(e) => setFilter(e.target.value)}
-                     className="bg-transparent text-[10px] uppercase font-bold tracking-widest focus:outline-none pr-4 cursor-pointer"
+                     className="bg-transparent text-[11px] uppercase font-bold tracking-widest focus:outline-none pr-6 cursor-pointer"
                    >
                       {categories.map(cat => (
                         <option key={cat} value={cat} className="bg-[var(--color-xolio-card)] text-black dark:text-white">{cat}</option>
@@ -561,40 +561,40 @@ function AIAdvisor() {
   };
 
   return (
-    <section id="advisor" className="py-32 px-6">
-      <div className="max-w-4xl mx-auto xolio-card bg-[var(--color-xolio-card)] border-[var(--color-xolio-accent)]/20 p-12">
-         <div className="flex flex-col md:flex-row gap-12">
+    <section id="advisor" className="section-spacing">
+      <div className="max-w-4xl mx-auto xolio-card bg-[var(--color-xolio-card)] border-[var(--color-xolio-accent)]/10 p-16">
+         <div className="flex flex-col md:flex-row gap-16">
             <div className="md:w-1/3">
-               <div className="text-[var(--color-xolio-accent)] mb-6">
-                  <Sparkles className="w-10 h-10" />
+               <div className="text-[var(--color-xolio-accent)] mb-8">
+                  <Sparkles className="w-12 h-12" />
                </div>
-               <h2 className="xolio-heading text-3xl leading-tight mb-4">Diagnostic Hub</h2>
-               <div className="flex flex-col gap-2 mt-8">
+               <h2 className="xolio-heading text-4xl leading-tight mb-6">Diagnostic Hub</h2>
+               <div className="flex flex-col gap-4 mt-12">
                   <input 
                     type="text" 
                     placeholder="Make (e.g., Porsche)"
                     value={make}
                     onChange={(e) => setMake(e.target.value)}
-                    className="bg-white/5 border border-white/5 rounded-full px-4 py-2 text-[10px] uppercase font-bold tracking-widest focus:outline-none focus:border-[var(--color-xolio-accent)]/40"
+                    className="bg-white/5 border border-white/5 rounded-2xl px-5 py-3 technical-label focus:outline-none focus:border-[var(--color-xolio-accent)]/30"
                   />
                   <input 
                     type="text" 
                     placeholder="Model (e.g., 911)"
                     value={model}
                     onChange={(e) => setModel(e.target.value)}
-                    className="bg-white/5 border border-white/5 rounded-full px-4 py-2 text-[10px] uppercase font-bold tracking-widest focus:outline-none focus:border-[var(--color-xolio-accent)]/40"
+                    className="bg-white/5 border border-white/5 rounded-2xl px-5 py-3 technical-label focus:outline-none focus:border-[var(--color-xolio-accent)]/30"
                   />
                </div>
-               <p className="text-[var(--color-xolio-text)]/40 text-[10px] uppercase font-bold tracking-widest mt-6">Powered by Wot-X AI</p>
+               <p className="technical-label mt-12 opacity-30">Neural Engine v8.2</p>
             </div>
             
              <div className="md:w-2/3">
-               <form onSubmit={handleAsk} className="relative mb-8">
+               <form onSubmit={handleAsk} className="relative mb-12">
                   <textarea 
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Describe your vision or technical requirement..."
-                    className="w-full bg-[var(--color-xolio-bg)] border border-[var(--color-xolio-border)] rounded-2xl p-6 text-[var(--color-xolio-text)] text-sm min-h-[150px] focus:outline-none focus:border-[var(--color-xolio-accent)] transition-all resize-none"
+                    className="w-full bg-[var(--color-xolio-bg)] border border-[var(--color-xolio-border)] rounded-3xl p-8 text-[var(--color-xolio-text)] text-[15px] min-h-[180px] focus:outline-none focus:border-[var(--color-xolio-accent)] transition-all resize-none leading-relaxed"
                   />
                   <button 
                     type="submit" 
@@ -628,15 +628,15 @@ function AIAdvisor() {
 
 function ContactBanner() {
   return (
-    <section className="py-40 px-6 bg-[var(--color-xolio-accent)] text-black text-center relative overflow-hidden">
+    <section className="section-spacing bg-[var(--color-xolio-accent)] text-black text-center relative overflow-hidden">
        <div className="max-w-5xl mx-auto relative z-10">
-          <h2 className="xolio-heading text-4xl md:text-6xl mb-12 mix-blend-multiply">Upgrade <br /> your cockpit <br /> today.</h2>
-          <button className="px-12 py-6 bg-black text-white xolio-heading text-xl rounded-full hover:scale-110 transition-transform">
+          <h2 className="xolio-heading text-5xl md:text-7xl mb-16 mix-blend-multiply">Upgrade <br /> your cockpit <br /> today.</h2>
+          <button className="px-14 py-7 bg-black text-white xolio-heading text-xs tracking-widest rounded-2xl hover:scale-105 transition-transform shadow-2xl">
              Inquire Hardware
           </button>
        </div>
        {/* Background Text */}
-       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 xolio-heading text-[15rem] opacity-[0.05] pointer-events-none select-none">
+       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 xolio-heading text-[12rem] md:text-[20rem] opacity-[0.04] pointer-events-none select-none">
           WOT-X
        </div>
     </section>
@@ -645,18 +645,18 @@ function ContactBanner() {
 
 function Footer() {
   return (
-    <footer id="footer" className="py-20 px-6 border-t border-[var(--color-xolio-border)] flex flex-col items-center gap-12 bg-[var(--color-xolio-bg)]">
+    <footer id="footer" className="py-24 px-6 border-t border-[var(--color-xolio-border)] flex flex-col items-center gap-16 bg-[var(--color-xolio-card)]">
        <div className="flex items-center gap-2">
-         <span className="xolio-heading text-4xl">Wot-X.</span>
+         <span className="xolio-heading text-4xl tracking-tighter">Wot-X.</span>
        </div>
-       <nav className="flex flex-wrap justify-center gap-8 text-[11px] font-bold uppercase tracking-[0.3em] text-[var(--color-xolio-text)]/40">
-          <a href="#" className="hover:text-[var(--color-xolio-accent)]">Instagram</a>
-          <a href="#" className="hover:text-[var(--color-xolio-accent)]">LinkedIn</a>
-          <a href="#" className="hover:text-[var(--color-xolio-accent)]">Twitter</a>
-          <a href="#" className="hover:text-[var(--color-xolio-accent)]">Dribbble</a>
+       <nav className="flex flex-wrap justify-center gap-12 text-black dark:text-white">
+          <a href="#" className="technical-label hover:text-[var(--color-xolio-accent)] transition-colors">Instagram</a>
+          <a href="#" className="technical-label hover:text-[var(--color-xolio-accent)] transition-colors">LinkedIn</a>
+          <a href="#" className="technical-label hover:text-[var(--color-xolio-accent)] transition-colors">Twitter</a>
+          <a href="#" className="technical-label hover:text-[var(--color-xolio-accent)] transition-colors">Github</a>
        </nav>
-       <div className="text-[10px] font-bold uppercase tracking-widest text-[var(--color-xolio-text)]/20">
-         &copy; 2026. Built with Engineering Precision & Creative Clarity.
+       <div className="technical-label opacity-30 text-center max-w-sm leading-loose">
+         &copy; 2026. Built with Engineering Precision & Creative Clarity. All Rights Reserved.
        </div>
     </footer>
   );
@@ -702,34 +702,34 @@ function ProductDetail({
       className="min-h-screen pt-40 px-6 pb-20"
     >
       <div className="max-w-7xl mx-auto">
-        <button onClick={onBack} className="flex items-center gap-2 xolio-heading text-xs mb-12 opacity-50 hover:opacity-100 transition-opacity">
+        <button onClick={onBack} className="flex items-center gap-2 technical-label mb-16 opacity-40 hover:opacity-100 transition-opacity">
            <ChevronLeft className="w-4 h-4" /> Go Back
         </button>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-24">
            <div>
-              <div className="aspect-[4/5] rounded-[40px] overflow-hidden sticky top-32">
+              <div className="aspect-[4/5] rounded-[3rem] overflow-hidden sticky top-40 shadow-2xl shadow-black/20">
                  <img src={gadget.image} alt={gadget.name} className="w-full h-full object-cover" />
               </div>
            </div>
 
            <div className="flex flex-col">
-              <div className="text-[11px] font-extrabold uppercase tracking-[.4em] text-[var(--color-xolio-accent)] mb-6">{gadget.category}</div>
-              <h1 className="xolio-heading text-4xl md:text-5xl leading-none mb-8">{gadget.name}</h1>
-              <p className="text-2xl font-display text-[var(--color-xolio-accent)] mb-12">{gadget.price}</p>
+              <div className="technical-label mb-8 text-[var(--color-xolio-accent)]">{gadget.category}</div>
+              <h1 className="xolio-heading text-5xl md:text-6xl leading-none mb-10">{gadget.name}</h1>
+              <p className="text-3xl font-display font-medium text-[var(--color-xolio-accent)] mb-14">{gadget.price}</p>
               
-              <div className="xolio-card border-none bg-[var(--color-xolio-text)]/5 mb-12">
-                 <h3 className="xolio-heading text-sm mb-4">Specs & Performance</h3>
-                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="xolio-card border-none bg-[var(--color-xolio-text)]/5 mb-14 p-12">
+                 <h3 className="technical-label mb-6 text-[var(--color-xolio-text)]/60">Technical Specifications</h3>
+                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     {gadget.specs.map(s => (
-                       <div key={s} className="flex items-center gap-3 text-xs opacity-60">
+                       <div key={s} className="flex items-center gap-3 text-[13px] font-mono opacity-50">
                           <Plus className="w-3 h-3 text-[var(--color-xolio-accent)]" /> {s}
                        </div>
                     ))}
                  </div>
               </div>
 
-              <div className="text-white/60 mb-16 leading-relaxed">
+              <div className="text-[var(--color-xolio-text)]/60 mb-20 leading-loose text-[15px] font-light">
                  {gadget.description}
               </div>
 
@@ -745,19 +745,19 @@ function ProductDetail({
                 </button>
               </div>
 
-              <div className="mt-20 pt-20 border-t border-[var(--color-xolio-border)]">
-                 <h3 className="xolio-heading text-3xl mb-12">User Reports</h3>
+              <div className="mt-24 pt-24 border-t border-[var(--color-xolio-border)]">
+                 <h3 className="xolio-heading text-4xl mb-16">Operational Reports</h3>
                  
-                 <form onSubmit={handleSubmitReview} className="mb-16">
-                    <div className="flex gap-2 mb-4">
+                 <form onSubmit={handleSubmitReview} className="mb-20">
+                    <div className="flex gap-2 mb-6">
                        {[1, 2, 3, 4, 5].map((star) => (
                           <button 
                             key={star} 
                             type="button"
                             onClick={() => setRating(star)}
-                            className={`${rating >= star ? 'text-[var(--color-xolio-accent)]' : 'text-white/20'} transition-colors`}
+                            className={`${rating >= star ? 'text-[var(--color-xolio-accent)]' : 'text-white/10'} transition-colors`}
                           >
-                             <Star className="w-5 h-5 fill-current" />
+                             <Star className="w-6 h-6 fill-current" />
                           </button>
                        ))}
                     </div>
@@ -765,31 +765,33 @@ function ProductDetail({
                        <textarea 
                          value={comment}
                          onChange={(e) => setComment(e.target.value)}
-                         placeholder="Submit technical feedback..."
-                         className="w-full bg-[var(--color-xolio-text)]/5 border border-[var(--color-xolio-border)] rounded-2xl p-6 text-sm min-h-[100px] focus:outline-none focus:border-[var(--color-xolio-accent)]/50 resize-none"
+                         placeholder="Submit technical performance report..."
+                         className="w-full bg-[var(--color-xolio-text)]/5 border border-[var(--color-xolio-border)] rounded-3xl p-8 text-[15px] min-h-[140px] focus:outline-none focus:border-[var(--color-xolio-accent)]/30 resize-none leading-relaxed"
                        />
-                       <button className="absolute bottom-4 right-4 p-3 bg-[var(--color-xolio-accent)] text-black rounded-xl">
-                          <Send className="w-4 h-4" />
+                       <button className="absolute bottom-6 right-6 p-4 bg-[var(--color-xolio-accent)] text-black rounded-2xl shadow-xl">
+                          <Send className="w-5 h-5" />
                        </button>
                     </div>
                  </form>
 
-                 <div className="space-y-8">
+                 <div className="space-y-10">
                     {localReviews.length === 0 ? (
-                       <p className="text-white/20 italic text-sm">No operational data recorded yet.</p>
+                       <p className="technical-label opacity-20 italic">No operational data recorded yet.</p>
                     ) : localReviews.map(r => (
-                       <div key={r.id} className="p-6 bg-white/5 rounded-3xl">
-                          <div className="flex justify-between items-center mb-4">
-                             <div className="flex items-center gap-2">
-                                <User className="w-4 h-4 text-[var(--color-xolio-accent)]" />
-                                <span className="text-[10px] font-bold uppercase tracking-widest">{r.author}</span>
+                       <div key={r.id} className="p-8 bg-white/5 rounded-[2rem] border border-white/5">
+                          <div className="flex justify-between items-center mb-6">
+                             <div className="flex items-center gap-3">
+                                <div className="w-10 h-10 bg-[var(--color-xolio-accent)]/10 rounded-xl flex items-center justify-center">
+                                   <User className="w-5 h-5 text-[var(--color-xolio-accent)]" />
+                                </div>
+                                <span className="technical-label text-[var(--color-xolio-text)]/40">{r.author}</span>
                              </div>
                              <div className="flex gap-1">
                                 {[...Array(r.rating)].map((_, i) => <Star key={i} className="w-3 h-3 text-[var(--color-xolio-accent)] fill-current" />)}
                              </div>
                           </div>
-                          <p className="text-sm text-white/60 mb-2">{r.comment}</p>
-                          <span className="text-[9px] opacity-20">{r.date}</span>
+                          <p className="text-[15px] text-[var(--color-xolio-text)]/60 mb-4 leading-relaxed font-light">{r.comment}</p>
+                          <span className="font-mono text-[9px] opacity-20 uppercase tracking-widest">{r.date}</span>
                        </div>
                     ))}
                  </div>
