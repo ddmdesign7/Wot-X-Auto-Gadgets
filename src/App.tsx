@@ -28,7 +28,12 @@ import {
   User,
   Heart,
   Trash2,
-  ShoppingBag
+  ShoppingBag,
+  Instagram,
+  Twitter,
+  Linkedin,
+  Github,
+  ArrowUp
 } from 'lucide-react';
 import { getGadgetRecommendation } from './services/geminiService';
 import ReactMarkdown from 'react-markdown';
@@ -117,6 +122,26 @@ const GADGETS: Gadget[] = [
     specs: ['Stealth GPS', 'Remote Shutdown', 'Satellite Link'],
     description: 'Invisible security for high-value assets. Satellite-linked tracking that remains active even in deep structures or areas with zero cellular signal.',
     reviews: []
+  },
+  {
+    id: '7',
+    name: 'GravitySuspension v8',
+    category: 'Chassis',
+    price: '$6,800',
+    image: 'https://images.unsplash.com/photo-1486496572940-2bb2341fdbdf?auto=format&fit=crop&q=80&w=800',
+    specs: ['Active Aero Link', '0.1ms Response', 'Magnetic Fluid'],
+    description: 'Revolutionary magnetic fluid suspension that predicts road surfaces using front-mounted LIDAR. Eliminates body roll and pitch during aggressive maneuvers.',
+    reviews: []
+  },
+  {
+    id: '8',
+    name: 'NeuralKey Bio',
+    category: 'Security',
+    price: '$1,150',
+    image: 'https://images.unsplash.com/photo-1559416523-140dd38edfa3?auto=format&fit=crop&q=80&w=800',
+    specs: ['DNA Auth', 'Encrypted Proxy', 'No-Battery Core'],
+    description: 'The ultimate biometric access tool. Uses molecular resonance for identity verification, rendering traditional signal-hacking methods completely obsolete.',
+    reviews: []
   }
 ];
 
@@ -134,70 +159,143 @@ function Navbar({
   onOpenWishlist: () => void
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [searchFocused, setSearchFocused] = useState(false);
+
+  const menuItems = [
+    { name: 'Home', href: '#hero' },
+    { name: 'Hardware', href: '#hardware' },
+    { name: 'Projects', href: '#projects' },
+    { name: 'Intelligence', href: '#advisor' },
+    { name: 'Support', href: '#footer' }
+  ];
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 px-6 py-8 flex justify-between items-center mix-blend-difference">
-      <div className="flex items-center gap-2">
-        <div className="w-10 h-10 bg-[var(--color-xolio-accent)] rounded-lg flex items-center justify-center">
-            <Globe className="text-black w-6 h-6" />
+    <nav className="fixed top-0 left-0 w-full z-[100] px-6 py-8 flex justify-between items-center mix-blend-difference">
+      <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 group cursor-pointer">
+          <div className="w-10 h-10 bg-[var(--color-xolio-accent)] rounded-xl flex items-center justify-center transition-transform group-hover:rotate-12">
+              <Globe className="text-black w-6 h-6" />
+          </div>
+          <span className="xolio-heading text-2xl tracking-tighter text-white">Wot-X.</span>
         </div>
-        <span className="xolio-heading text-2xl tracking-tighter text-white">Wot-X.</span>
+        
+        {/* Status Indicator */}
+        <div className="hidden sm:flex items-center gap-2 px-3 py-1 bg-white/5 rounded-full border border-white/10">
+          <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
+          <span className="text-[8px] font-bold uppercase tracking-widest text-white/40">Neural Link Active</span>
+        </div>
       </div>
 
       <div className="hidden lg:flex items-center gap-12 text-[11px] font-bold uppercase tracking-[0.3em] text-white/70">
-        <a href="#" className="hover:text-[var(--color-xolio-accent)] transition-colors">Hardware Shop</a>
-        <a href="#" className="hover:text-[var(--color-xolio-accent)] transition-colors">Special Projects</a>
-        <a href="#" className="hover:text-[var(--color-xolio-accent)] transition-colors">AI Advisor</a>
-        <a href="#" className="hover:text-[var(--color-xolio-accent)] transition-colors">Support</a>
+        {menuItems.map(item => (
+          <a key={item.name} href={item.href} className="hover:text-[var(--color-xolio-accent)] transition-colors relative group">
+            {item.name}
+            <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-[var(--color-xolio-accent)] transition-all group-hover:w-full" />
+          </a>
+        ))}
       </div>
 
       <div className="flex items-center gap-4 text-white">
         <button 
           onClick={onOpenWishlist}
-          className="relative p-3 bg-white/5 rounded-full hover:bg-white/10 transition-all flex items-center justify-center"
+          className="relative p-3 bg-white/5 rounded-full hover:bg-white/10 transition-all flex items-center justify-center group"
           title="View Wishlist"
         >
-          <Heart className="w-5 h-5" />
+          <Heart className="w-5 h-5 transition-transform group-hover:scale-110" />
           {wishlistCount > 0 && (
-            <span className="absolute -top-1 -right-1 w-5 h-5 bg-[var(--color-xolio-accent)] text-black text-[10px] font-black rounded-full flex items-center justify-center">
+            <motion.span 
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              className="absolute -top-1 -right-1 w-5 h-5 bg-[var(--color-xolio-accent)] text-black text-[10px] font-black rounded-full flex items-center justify-center border-2 border-black"
+            >
               {wishlistCount}
-            </span>
+            </motion.span>
           )}
         </button>
         <button 
           onClick={toggleTheme}
-          className="p-3 bg-white/5 rounded-full hover:bg-white/10 transition-all flex items-center justify-center"
+          className="p-3 bg-white/5 rounded-full hover:bg-white/10 transition-all flex items-center justify-center group"
           title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
         >
-          {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+          {theme === 'dark' ? <Sun className="w-5 h-5 transition-transform group-hover:rotate-90" /> : <Moon className="w-5 h-5 transition-transform group-hover:-rotate-12" />}
         </button>
-        <button className="hidden sm:block text-[10px] font-bold uppercase tracking-widest text-[#befd5d] border-b border-[#befd5d] pb-1">Start Project</button>
-        <button onClick={() => setIsOpen(!isOpen)} className="p-3 bg-white/5 rounded-full hover:bg-white/10 transition-all">
-          <Menu className="w-6 h-6" />
+        <button className="hidden sm:block text-[10px] font-bold uppercase tracking-widest text-[var(--color-xolio-accent)] border-b border-[var(--color-xolio-accent)] pb-1 hover:border-white hover:text-white transition-colors">Acquire Hardware</button>
+        <button onClick={() => setIsOpen(!isOpen)} className="p-3 bg-white/5 rounded-full hover:bg-white/10 transition-all z-[110]">
+          {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </div>
 
       <AnimatePresence>
         {isOpen && (
           <motion.div 
-            initial={{ opacity: 0, x: '100%' }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: '100%' }}
-            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="fixed inset-0 bg-[var(--color-xolio-bg)] z-[100] flex flex-col p-12"
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 1.1 }}
+            className="fixed inset-0 bg-[var(--color-xolio-bg)] z-[105] flex flex-col p-12 lg:p-24"
           >
-            <div className="flex justify-between items-center mb-20">
-              <span className="xolio-heading text-4xl">Wot-X.</span>
-              <button onClick={() => setIsOpen(false)} className="p-4 bg-white/5 rounded-full text-white">
-                <X className="w-8 h-8" />
-              </button>
-            </div>
-            <div className="flex flex-col gap-8">
-              {['Home', 'Hardware', 'Projects', 'Intelligence', 'Support'].map((item) => (
-                <a key={item} href="#" className="xolio-heading text-4xl md:text-5xl hover:text-[var(--color-xolio-accent)] transition-colors leading-[0.9]">
-                  {item}
-                </a>
-              ))}
+            <div className="flex flex-col lg:flex-row h-full">
+              <div className="flex-1 flex flex-col justify-center">
+                <div className="space-y-6">
+                  {menuItems.map((item, i) => (
+                    <motion.div
+                      key={item.name}
+                      initial={{ opacity: 0, x: -50 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.1 + i * 0.1 }}
+                    >
+                      <a 
+                        href={item.href} 
+                        onClick={() => setIsOpen(false)}
+                        className="xolio-heading text-6xl md:text-8xl hover:text-[var(--color-xolio-accent)] transition-colors inline-block leading-tight group"
+                      >
+                        <span className="mr-6 text-xl opacity-20 group-hover:opacity-100 transition-opacity">0{i + 1}</span>
+                        {item.name}
+                      </a>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:w-1/3 flex flex-col justify-between pt-12 lg:pt-0 border-t lg:border-t-0 lg:border-l border-white/10 lg:pl-12">
+                <div className="space-y-8">
+                  <div>
+                    <h4 className="text-[10px] font-bold uppercase tracking-widest text-white/30 mb-6">Internal Search</h4>
+                    <div className={`flex items-center gap-4 border-b transition-colors py-2 ${searchFocused ? 'border-[var(--color-xolio-accent)]' : 'border-white/10'}`}>
+                      <Search className="w-4 h-4 opacity-40" />
+                      <input 
+                        type="text" 
+                        placeholder="Search Gadgets..." 
+                        onFocus={() => setSearchFocused(true)}
+                        onBlur={() => setSearchFocused(false)}
+                        className="bg-transparent border-none focus:outline-none text-sm w-full text-white"
+                      />
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <h4 className="text-[10px] font-bold uppercase tracking-widest text-white/30 mb-6">Contact Interface</h4>
+                    <p className="text-white/60 text-sm leading-relaxed">
+                      Engineering HQ: 42 Silicon Way<br />
+                      Technical support available 24/7 via Neural Link.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex gap-6 mt-auto pt-12">
+                  {[Instagram, Twitter, Linkedin, Github].map((Icon, i) => (
+                    <motion.a 
+                      key={i}
+                      href="#"
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.5 + i * 0.1 }}
+                      className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center hover:bg-[var(--color-xolio-accent)] hover:text-black transition-all"
+                    >
+                      <Icon className="w-5 h-5" />
+                    </motion.a>
+                  ))}
+                </div>
+              </div>
             </div>
           </motion.div>
         )}
@@ -208,7 +306,7 @@ function Navbar({
 
 function Hero() {
   return (
-    <section className="relative min-h-screen flex flex-col justify-center px-6 pt-32 pb-20 overflow-hidden">
+    <section id="hero" className="relative min-h-screen flex flex-col justify-center px-6 pt-32 pb-20 overflow-hidden">
       <div className="max-w-7xl mx-auto w-full relative z-10">
         <motion.div
            initial={{ opacity: 0, y: 50 }}
@@ -234,6 +332,25 @@ function Hero() {
               We specialize in engineering-grade hardware and intelligent synthesis that transforms high-performance vehicles into digital sanctuaries.
             </p>
           </div>
+
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1 }}
+            className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-24 border-t border-white/10 pt-12"
+          >
+            {[
+              { label: 'Neural Latency', value: '0.12ms' },
+              { label: 'Integration Sync', value: '100%' },
+              { label: 'Active Hardware', value: '2.4k+' },
+              { label: 'Global Sat-Link', value: 'Active' },
+            ].map(stat => (
+              <div key={stat.label}>
+                <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/20 mb-2">{stat.label}</div>
+                <div className="text-2xl font-display font-bold text-[var(--color-xolio-accent)]">{stat.value}</div>
+              </div>
+            ))}
+          </motion.div>
         </motion.div>
       </div>
 
@@ -273,7 +390,7 @@ function ServiceGrid() {
   ];
 
   return (
-    <section className="py-32 px-6">
+    <section id="projects" className="py-32 px-6">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
            <div className="max-w-xl">
@@ -317,12 +434,13 @@ function PortfolioSection({
   onToggleWishlist: (e: React.MouseEvent, id: string) => void
 }) {
   const [filter, setFilter] = useState('All');
+  const [searchTerm, setSearchTerm] = useState('');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc' | 'none'>('none');
 
   const categories = ['All', ...new Set(GADGETS.map(g => g.category))];
 
   const filteredAndSortedGadgets = GADGETS
-    .filter(g => filter === 'All' || g.category === filter)
+    .filter(g => (filter === 'All' || g.category === filter) && g.name.toLowerCase().includes(searchTerm.toLowerCase()))
     .sort((a, b) => {
       if (sortOrder === 'none') return 0;
       const priceA = parseInt(a.price.replace(/[^0-9]/g, ''));
@@ -331,12 +449,24 @@ function PortfolioSection({
     });
 
   return (
-    <section className="py-32 px-6 bg-[var(--color-xolio-alt)]">
+    <section id="hardware" className="py-32 px-6 bg-[var(--color-xolio-alt)]">
        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-16 gap-8">
+          <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center mb-16 gap-8">
              <h2 className="xolio-heading text-3xl md:text-4xl">Hardware Lab</h2>
              
-             <div className="flex flex-wrap items-center gap-4">
+             <div className="flex flex-wrap items-center gap-4 w-full xl:w-auto">
+                {/* Search Bar */}
+                <div className="flex items-center gap-3 bg-[var(--color-xolio-card)] px-4 py-2 rounded-full border border-[var(--color-xolio-border)] focus-within:border-[var(--color-xolio-accent)] transition-all flex-1 min-w-[200px]">
+                   <Search className="w-4 h-4 opacity-40" />
+                   <input 
+                    type="text" 
+                    placeholder="Search Lab..." 
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    className="bg-transparent text-[10px] uppercase font-bold tracking-widest focus:outline-none w-full"
+                   />
+                </div>
+
                 {/* Filter UI */}
                 <div className="flex items-center gap-2 bg-[var(--color-xolio-card)] p-2 rounded-full border border-[var(--color-xolio-border)]">
                    <Filter className="w-4 h-4 ml-2 opacity-40" />
@@ -346,7 +476,7 @@ function PortfolioSection({
                      className="bg-transparent text-[10px] uppercase font-bold tracking-widest focus:outline-none pr-4 cursor-pointer"
                    >
                       {categories.map(cat => (
-                        <option key={cat} value={cat} className="bg-[var(--color-xolio-card)]">{cat}</option>
+                        <option key={cat} value={cat} className="bg-[var(--color-xolio-card)] text-black dark:text-white">{cat}</option>
                       ))}
                    </select>
                 </div>
@@ -431,7 +561,7 @@ function AIAdvisor() {
   };
 
   return (
-    <section className="py-32 px-6">
+    <section id="advisor" className="py-32 px-6">
       <div className="max-w-4xl mx-auto xolio-card bg-[var(--color-xolio-card)] border-[var(--color-xolio-accent)]/20 p-12">
          <div className="flex flex-col md:flex-row gap-12">
             <div className="md:w-1/3">
@@ -515,7 +645,7 @@ function ContactBanner() {
 
 function Footer() {
   return (
-    <footer className="py-20 px-6 border-t border-[var(--color-xolio-border)] flex flex-col items-center gap-12 bg-[var(--color-xolio-bg)]">
+    <footer id="footer" className="py-20 px-6 border-t border-[var(--color-xolio-border)] flex flex-col items-center gap-12 bg-[var(--color-xolio-bg)]">
        <div className="flex items-center gap-2">
          <span className="xolio-heading text-4xl">Wot-X.</span>
        </div>
@@ -763,6 +893,39 @@ function WishlistDrawer({
   );
 }
 
+function BackToTop() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const toggleVisible = () => {
+      if (window.pageYOffset > 300) {
+        setVisible(true);
+      } else {
+        setVisible(false);
+      }
+    };
+    window.addEventListener('scroll', toggleVisible);
+    return () => window.removeEventListener('scroll', toggleVisible);
+  }, []);
+
+  return (
+    <AnimatePresence>
+      {visible && (
+        <motion.button
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 20 }}
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="fixed bottom-8 left-8 w-12 h-12 bg-[var(--color-xolio-accent)] text-black rounded-xl z-50 flex items-center justify-center hover:scale-110 transition-transform shadow-2xl"
+          title="Back to top"
+        >
+          <ArrowUp className="w-6 h-6" />
+        </motion.button>
+      )}
+    </AnimatePresence>
+  );
+}
+
 export default function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>('dark');
   const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
@@ -813,6 +976,8 @@ export default function App() {
         onRemove={toggleWishlist}
         onSelectProduct={setSelectedProductId}
       />
+
+      <BackToTop />
 
       <main>
         <AnimatePresence mode="wait">
