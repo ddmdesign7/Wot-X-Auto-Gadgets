@@ -194,7 +194,7 @@ function Navbar({
             </div>
             <div className="flex flex-col gap-8">
               {['Home', 'Hardware', 'Projects', 'Intelligence', 'Support'].map((item) => (
-                <a key={item} href="#" className="xolio-heading text-6xl md:text-8xl hover:text-[var(--color-xolio-accent)] transition-colors leading-[0.9]">
+                <a key={item} href="#" className="xolio-heading text-4xl md:text-5xl hover:text-[var(--color-xolio-accent)] transition-colors leading-[0.9]">
                   {item}
                 </a>
               ))}
@@ -219,7 +219,7 @@ function Hero() {
              <div className="h-[1px] w-12 bg-[var(--color-xolio-accent)]" />
              <span className="text-[11px] font-bold uppercase tracking-[0.4em] text-[var(--color-xolio-accent)]">Evolve your performance</span>
           </div>
-          <h1 className="xolio-heading text-7xl md:text-[140px] leading-[0.85] mb-12">
+          <h1 className="xolio-heading text-5xl md:text-7xl leading-[0.85] mb-12">
             NEXT-GEN <br />
             <span className="text-transparent bg-clip-text bg-[url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=1920')] bg-cover bg-center">AUTOMOTIVE</span> <br />
             TECHNOLOGY.
@@ -278,7 +278,7 @@ function ServiceGrid() {
         <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
            <div className="max-w-xl">
               <div className="text-[11px] font-extrabold uppercase tracking-[.4em] text-[var(--color-xolio-accent)] mb-6">Engineering Precision</div>
-              <h2 className="xolio-heading text-5xl md:text-6xl leading-[0.9]">Hardware Synthesis <br /> & Modular Integration.</h2>
+              <h2 className="xolio-heading text-3xl md:text-4xl leading-[0.9]">Hardware Synthesis <br /> & Modular Integration.</h2>
            </div>
            <p className="text-[var(--color-xolio-text)]/40 max-w-xs text-sm">
              Every component undergoes rigorous stress testing to meet professional automotive standards.
@@ -334,7 +334,7 @@ function PortfolioSection({
     <section className="py-32 px-6 bg-[var(--color-xolio-alt)]">
        <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-16 gap-8">
-             <h2 className="xolio-heading text-4xl md:text-5xl">Hardware Lab</h2>
+             <h2 className="xolio-heading text-3xl md:text-4xl">Hardware Lab</h2>
              
              <div className="flex flex-wrap items-center gap-4">
                 {/* Filter UI */}
@@ -500,13 +500,13 @@ function ContactBanner() {
   return (
     <section className="py-40 px-6 bg-[var(--color-xolio-accent)] text-black text-center relative overflow-hidden">
        <div className="max-w-5xl mx-auto relative z-10">
-          <h2 className="xolio-heading text-6xl md:text-9xl mb-12 mix-blend-multiply">Upgrade <br /> your cockpit <br /> today.</h2>
+          <h2 className="xolio-heading text-4xl md:text-6xl mb-12 mix-blend-multiply">Upgrade <br /> your cockpit <br /> today.</h2>
           <button className="px-12 py-6 bg-black text-white xolio-heading text-xl rounded-full hover:scale-110 transition-transform">
              Inquire Hardware
           </button>
        </div>
        {/* Background Text */}
-       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 xolio-heading text-[30rem] opacity-[0.05] pointer-events-none select-none">
+       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 xolio-heading text-[15rem] opacity-[0.05] pointer-events-none select-none">
           WOT-X
        </div>
     </section>
@@ -585,7 +585,7 @@ function ProductDetail({
 
            <div className="flex flex-col">
               <div className="text-[11px] font-extrabold uppercase tracking-[.4em] text-[var(--color-xolio-accent)] mb-6">{gadget.category}</div>
-              <h1 className="xolio-heading text-6xl md:text-8xl leading-none mb-8">{gadget.name}</h1>
+              <h1 className="xolio-heading text-4xl md:text-5xl leading-none mb-8">{gadget.name}</h1>
               <p className="text-2xl font-display text-[var(--color-xolio-accent)] mb-12">{gadget.price}</p>
               
               <div className="xolio-card border-none bg-[var(--color-xolio-text)]/5 mb-12">
